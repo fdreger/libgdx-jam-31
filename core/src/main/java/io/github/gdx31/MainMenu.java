@@ -24,7 +24,7 @@ public class MainMenu extends ScreenAdapter {
         stage.addActor(table);
 
         TextButton.TextButtonStyle buttonStyle = skin.get(TextButton.TextButtonStyle.class);
-        buttonStyle.font.getData().setScale(2); // Increase font size
+        buttonStyle.font.getData().setScale(2);
 
         TextButton startButton = new TextButton("Start", buttonStyle);
         TextButton optionsButton = new TextButton("Options", buttonStyle);

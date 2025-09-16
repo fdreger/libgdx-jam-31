@@ -13,13 +13,9 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.github.tommyettinger.textra.FWSkin;
 import com.github.tommyettinger.textra.TypingLabel;
-import com.github.tommyettinger.textra.TypingListener;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 
 public class CoreLauncher extends ApplicationAdapter {
