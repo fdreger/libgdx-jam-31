@@ -7,13 +7,13 @@
       file: font.fnt
     }
     list: {
-      file: font-list.fnt
+      file: font.fnt
     }
     subtitle: {
-      file: font-subtitle.fnt
+      file: font.fnt
     }
     window: {
-      file: font-window.fnt
+      file: font.fnt
     }
   }
   com.badlogic.gdx.graphics.Color: {

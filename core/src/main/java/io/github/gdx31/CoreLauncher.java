@@ -4,16 +4,20 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapRenderer;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.github.tommyettinger.textra.FWSkin;
+import com.github.tommyettinger.textra.Styles;
 import com.github.tommyettinger.textra.TypingLabel;
 
 import java.util.Map;
@@ -36,6 +40,7 @@ public class CoreLauncher extends ApplicationAdapter {
 
     );
     private int currentTextIndex = ~0;
+    private BitmapFont font;
 
     @Override
     public void create() {
@@ -45,6 +50,7 @@ public class CoreLauncher extends ApplicationAdapter {
         map = loader.load("platform.tmx");
         worldState = new WorldState(map);
         collisionHandler = new CollisionHandler();
+
 
         TiledMapTileLayer layerForSize = map.getLayers().getByType(TiledMapTileLayer.class).get(0);
         int width = layerForSize.getWidth() * layerForSize.getTileWidth();
@@ -61,7 +67,10 @@ public class CoreLauncher extends ApplicationAdapter {
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()), batch);
 
         Skin skin = new FWSkin(Gdx.files.internal("ui/uiskin.json"));
-        typingLabel = new TypingLabel("        ", skin);
+        Styles.LabelStyle buttonStyle = skin.get(Styles.LabelStyle.class);
+        buttonStyle.font.scale(2f);
+        typingLabel = new TypingLabel("        ", buttonStyle);
+
         typingLabel.setTextSpeed(0.1f);
         typingLabel.setPosition(10, Gdx.graphics.getHeight() - 50);
         stage.addActor(typingLabel);
@@ -90,6 +99,7 @@ public class CoreLauncher extends ApplicationAdapter {
     @Override
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
+
         if (currentTextIndex < 0) {
             currentTextIndex = ~currentTextIndex;
             nextText("1");
@@ -144,6 +154,7 @@ public class CoreLauncher extends ApplicationAdapter {
 
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
+
     }
 
     @Override
